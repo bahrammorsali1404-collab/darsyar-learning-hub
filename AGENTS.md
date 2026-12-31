@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- UI is Persian and right-to-left (`<html lang="fa" dir="rtl">`): use logical utilities (ms/me/ps/pe, start/end, text-start), never left/right ones. Why: one layout that reads correctly in RTL.
+- Site content (grades, papers, exams, Q&A, schools, teachers) is static data in `src/data/`, and the site name lives in `src/data/site.ts`. Why: no backend yet; routes read from one place so it can later be swapped for database reads.
+- Per-item accent colours go through the `--tone` variable (`toneStyle()` in `src/lib/ui.ts`) with `bg-(--tone)` / `text-(--tone)`, using the `--c-*` tokens in `src/styles.css`. Why: keeps colours as tokens.
+- Rules that compute results (exam scoring) live in `src/lib/` with a test in `src/test/`.

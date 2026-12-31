@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PapersRouteImport } from './routes/papers'
+import { Route as QuestionsRouteImport } from './routes/questions'
+import { Route as ExamsIndexRouteImport } from './routes/exams.index'
+import { Route as ExamsExamIdRouteImport } from './routes/exams.$examId'
+import { Route as GradesGradeIdRouteImport } from './routes/grades.$gradeId'
+import { Route as SchoolsIndexRouteImport } from './routes/schools.index'
+import { Route as SchoolsSchoolIdRouteImport } from './routes/schools.$schoolId'
+import { Route as TeachersIndexRouteImport } from './routes/teachers.index'
+import { Route as TeachersTeacherIdRouteImport } from './routes/teachers.$teacherId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PapersRoute = PapersRouteImport.update({
+  id: '/papers',
+  path: '/papers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsRoute = QuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsIndexRoute = ExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsExamIdRoute = ExamsExamIdRouteImport.update({
+  id: '/exams/$examId',
+  path: '/exams/$examId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GradesGradeIdRoute = GradesGradeIdRouteImport.update({
+  id: '/grades/$gradeId',
+  path: '/grades/$gradeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolsIndexRoute = SchoolsIndexRouteImport.update({
+  id: '/schools/',
+  path: '/schools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolsSchoolIdRoute = SchoolsSchoolIdRouteImport.update({
+  id: '/schools/$schoolId',
+  path: '/schools/$schoolId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeachersIndexRoute = TeachersIndexRouteImport.update({
+  id: '/teachers/',
+  path: '/teachers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeachersTeacherIdRoute = TeachersTeacherIdRouteImport.update({
+  id: '/teachers/$teacherId',
+  path: '/teachers/$teacherId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/papers': typeof PapersRoute
+  '/questions': typeof QuestionsRoute
+  '/exams/$examId': typeof ExamsExamIdRoute
+  '/grades/$gradeId': typeof GradesGradeIdRoute
+  '/schools/$schoolId': typeof SchoolsSchoolIdRoute
+  '/teachers/$teacherId': typeof TeachersTeacherIdRoute
+  '/exams/': typeof ExamsIndexRoute
+  '/schools/': typeof SchoolsIndexRoute
+  '/teachers/': typeof TeachersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/papers': typeof PapersRoute
+  '/questions': typeof QuestionsRoute
+  '/exams/$examId': typeof ExamsExamIdRoute
+  '/grades/$gradeId': typeof GradesGradeIdRoute
+  '/schools/$schoolId': typeof SchoolsSchoolIdRoute
+  '/teachers/$teacherId': typeof TeachersTeacherIdRoute
+  '/exams': typeof ExamsIndexRoute
+  '/schools': typeof SchoolsIndexRoute
+  '/teachers': typeof TeachersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/papers': typeof PapersRoute
+  '/questions': typeof QuestionsRoute
+  '/exams/$examId': typeof ExamsExamIdRoute
+  '/grades/$gradeId': typeof GradesGradeIdRoute
+  '/schools/$schoolId': typeof SchoolsSchoolIdRoute
+  '/teachers/$teacherId': typeof TeachersTeacherIdRoute
+  '/exams/': typeof ExamsIndexRoute
+  '/schools/': typeof SchoolsIndexRoute
+  '/teachers/': typeof TeachersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/papers'
+    | '/questions'
+    | '/exams/$examId'
+    | '/grades/$gradeId'
+    | '/schools/$schoolId'
+    | '/teachers/$teacherId'
+    | '/exams/'
+    | '/schools/'
+    | '/teachers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/papers'
+    | '/questions'
+    | '/exams/$examId'
+    | '/grades/$gradeId'
+    | '/schools/$schoolId'
+    | '/teachers/$teacherId'
+    | '/exams'
+    | '/schools'
+    | '/teachers'
+  id:
+    | '__root__'
+    | '/'
+    | '/papers'
+    | '/questions'
+    | '/exams/$examId'
+    | '/grades/$gradeId'
+    | '/schools/$schoolId'
+    | '/teachers/$teacherId'
+    | '/exams/'
+    | '/schools/'
+    | '/teachers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PapersRoute: typeof PapersRoute
+  QuestionsRoute: typeof QuestionsRoute
+  ExamsExamIdRoute: typeof ExamsExamIdRoute
+  GradesGradeIdRoute: typeof GradesGradeIdRoute
+  SchoolsSchoolIdRoute: typeof SchoolsSchoolIdRoute
+  TeachersTeacherIdRoute: typeof TeachersTeacherIdRoute
+  ExamsIndexRoute: typeof ExamsIndexRoute
+  SchoolsIndexRoute: typeof SchoolsIndexRoute
+  TeachersIndexRoute: typeof TeachersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/papers': {
+      id: '/papers'
+      path: '/papers'
+      fullPath: '/papers'
+      preLoaderRoute: typeof PapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions': {
+      id: '/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof QuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams/': {
+      id: '/exams/'
+      path: '/exams'
+      fullPath: '/exams/'
+      preLoaderRoute: typeof ExamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams/$examId': {
+      id: '/exams/$examId'
+      path: '/exams/$examId'
+      fullPath: '/exams/$examId'
+      preLoaderRoute: typeof ExamsExamIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grades/$gradeId': {
+      id: '/grades/$gradeId'
+      path: '/grades/$gradeId'
+      fullPath: '/grades/$gradeId'
+      preLoaderRoute: typeof GradesGradeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schools/': {
+      id: '/schools/'
+      path: '/schools'
+      fullPath: '/schools/'
+      preLoaderRoute: typeof SchoolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schools/$schoolId': {
+      id: '/schools/$schoolId'
+      path: '/schools/$schoolId'
+      fullPath: '/schools/$schoolId'
+      preLoaderRoute: typeof SchoolsSchoolIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teachers/': {
+      id: '/teachers/'
+      path: '/teachers'
+      fullPath: '/teachers/'
+      preLoaderRoute: typeof TeachersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teachers/$teacherId': {
+      id: '/teachers/$teacherId'
+      path: '/teachers/$teacherId'
+      fullPath: '/teachers/$teacherId'
+      preLoaderRoute: typeof TeachersTeacherIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PapersRoute: PapersRoute,
+  QuestionsRoute: QuestionsRoute,
+  ExamsExamIdRoute: ExamsExamIdRoute,
+  GradesGradeIdRoute: GradesGradeIdRoute,
+  SchoolsSchoolIdRoute: SchoolsSchoolIdRoute,
+  TeachersTeacherIdRoute: TeachersTeacherIdRoute,
+  ExamsIndexRoute: ExamsIndexRoute,
+  SchoolsIndexRoute: SchoolsIndexRoute,
+  TeachersIndexRoute: TeachersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
