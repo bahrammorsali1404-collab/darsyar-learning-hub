@@ -8,6 +8,13 @@
       "when": 1798740571000,
       "tag": "0000_accounts_files_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798822976942,
+      "tag": "0001_purchases_receipts_admin_email",
+      "breakpoints": true
     }
   ]
 }

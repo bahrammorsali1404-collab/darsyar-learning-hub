@@ -90,20 +90,78 @@ export type Database = {
         }
         Relationships: []
       }
+      purchases: {
+        Row: {
+          amount_toman: number
+          buyer_id: string
+          created_at: string
+          file_id: string
+          id: string
+          receipt_path: string
+          seller_amount_toman: number
+          seller_share_percent: number
+          status: string
+          tracking_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_toman?: number
+          buyer_id: string
+          created_at?: string
+          file_id: string
+          id?: string
+          receipt_path: string
+          seller_amount_toman?: number
+          seller_share_percent?: number
+          status?: string
+          tracking_code: string
+        }
+        Update: {
+          amount_toman?: number
+          buyer_id?: string
+          created_at?: string
+          file_id?: string
+          id?: string
+          receipt_path?: string
+          seller_amount_toman?: number
+          seller_share_percent?: number
+          status?: string
+          tracking_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchases_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchases_file_id_fkey"
+            columns: ["file_id"]
+            isOneToOne: false
+            referencedRelation: "files"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           id: boolean
+          payment_info: string
           seller_share_percent: number
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           id?: boolean
+          payment_info?: string
           seller_share_percent?: number
           updated_at?: string
         }
         Update: {
           id?: boolean
+          payment_info?: string
           seller_share_percent?: number
           updated_at?: string
         }
@@ -147,6 +205,13 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      my_earnings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          sales: number
+          total: number
+        }[]
       }
     }
     Enums: {
