@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
+import { AccountMenu } from "@/components/account-menu";
 import { Logo } from "@/components/logo";
 import { SITE_NAME } from "@/data/site";
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
             معلمان
           </Link>
         </nav>
-        <form onSubmit={onSubmit} role="search" className="relative ms-auto min-w-0 flex-1 lg:max-w-xs">
+        <form onSubmit={onSubmit} role="search" className="relative ms-auto min-w-0 flex-1 lg:max-w-56">
           <Search
             className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
@@ -62,6 +63,7 @@ export function SiteHeader() {
             className="h-10 w-full rounded-lg border border-input bg-muted ps-9 pe-3 text-sm outline-hidden transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-card focus:ring-3 focus:ring-ring/20"
           />
         </form>
+        <AccountMenu />
       </div>
     </header>
   );
