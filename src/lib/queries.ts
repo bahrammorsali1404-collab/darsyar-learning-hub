@@ -47,7 +47,7 @@ export const myFilesQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("files")
-        .select("id,title,grade_id,lesson,kind,price_toman,status,storage_path,created_at")
+        .select("id,title,grade_id,lesson,kind,price_toman,status,review_note,storage_path,created_at")
         .eq("owner_id", userId)
         .order("created_at", { ascending: false })
         .limit(200);
@@ -62,7 +62,7 @@ export const myPurchasesQuery = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("purchases")
-        .select("id,file_id,amount_toman,status,created_at,files(title)")
+        .select("id,file_id,amount_toman,status,review_note,created_at,files(title)")
         .eq("buyer_id", userId)
         .order("created_at", { ascending: false })
         .limit(200);
@@ -102,7 +102,7 @@ export const adminPurchasesQuery = queryOptions({
     const { data, error } = await supabase
       .from("purchases")
       .select(
-        "id,amount_toman,seller_share_percent,seller_amount_toman,tracking_code,receipt_path,created_at,files(title),profiles(display_name)",
+        "id,amount_toman,paid_amount_toman,paid_on,seller_share_percent,seller_amount_toman,tracking_code,receipt_path,created_at,files(title),profiles(display_name)",
       )
       .eq("status", "pending")
       .order("created_at", { ascending: true })

@@ -11,14 +11,17 @@ import {
 import type { ReactNode } from "react";
 
 import heroImage from "@/assets/hero-student.jpg";
-import { grades, papers, toFa, type Grade } from "@/data/catalog";
+import { grades, toFa, type Grade } from "@/data/catalog";
 import { schools, teachers } from "@/data/directory";
 import { exams } from "@/data/exams";
 import { qaItems } from "@/data/questions";
+import { NotFoundBlock, RouteError } from "@/components/route-states";
 import { SITE_NAME, SITE_TAGLINE } from "@/data/site";
+import { getFileCounts, type FileCount } from "@/lib/files.functions";
 import { cardClass, toneStyle } from "@/lib/ui";
 
 export const Route = createFileRoute("/")({
+  loader: () => getFileCounts(),
   head: () => ({
     meta: [
       { title: `${SITE_NAME} | ${SITE_TAGLINE}` },
@@ -36,6 +39,8 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Index,
+  errorComponent: RouteError,
+  notFoundComponent: () => <NotFoundBlock message="این صفحه پیدا نشد" />,
 });
 
 const tileClass =
@@ -69,10 +74,15 @@ function Stat({ icon: Icon, value, label, tone, children }: { icon: LucideIcon; 
   );
 }
 
-function GradeCard({ grade }: { grade: Grade }) {
-  const gradePapers = papers.filter((p) => p.gradeId === grade.id);
-  const paperCount = gradePapers.filter((p) => p.kind === "paper").length;
-  const fileCount = gradePapers.length - paperCount;
+function countOf(counts: FileCount[], kind: string, gradeId?: number): number {
+  return counts
+    .filter((c) => c.kind === kind && (gradeId === undefined || c.gradeId === gradeId))
+    .reduce((sum, c) => sum + c.n, 0);
+}
+
+function GradeCard({ grade, counts }: { grade: Grade; counts: FileCount[] }) {
+  const paperCount = countOf(counts, "paper", grade.id);
+  const fileCount = countOf(counts, "file", grade.id);
   const examCount = exams.filter((e) => e.gradeId === grade.id).length;
   const qaCount = qaItems.filter((q) => q.gradeId === grade.id).length;
 
@@ -117,25 +127,13 @@ function GradeCard({ grade }: { grade: Grade }) {
         <Stat icon={BookOpenCheck} value={examCount} label="آزمون آنلاین" tone="var(--c-indigo)" />
       </div>
 
-      <div className="mt-4 border-t pt-4">
-        <h4 className="text-xs font-bold text-(--tone)">تازه‌ترین‌ها</h4>
-        <ol className="mt-2 space-y-2">
-          {gradePapers.slice(0, 3).map((p, i) => (
-            <li key={p.id} className="flex items-start gap-2 text-sm leading-6">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
-                {toFa(i + 1)}
-              </span>
-              <span className="min-w-0">{p.title}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
     </article>
   );
 }
 
 function Index() {
-  const paperCount = papers.filter((p) => p.kind === "paper").length;
+  const counts = Route.useLoaderData();
+  const paperCount = countOf(counts, "paper");
 
   return (
     <>
@@ -183,7 +181,7 @@ function Index() {
             <Tile icon={FileText} label="نمونه سوال" count={paperCount} tone="var(--c-blue)" />
           </Link>
           <Link to="/papers" search={{ kind: "file" }} className={tileClass}>
-            <Tile icon={ClipboardList} label="فایل آموزشی" count={papers.length - paperCount} tone="var(--c-green)" />
+            <Tile icon={ClipboardList} label="فایل آموزشی" count={countOf(counts, "file")} tone="var(--c-green)" />
           </Link>
           <Link to="/exams" className={tileClass}>
             <Tile icon={BookOpenCheck} label="آزمون آنلاین" count={exams.length} tone="var(--c-indigo)" />
@@ -204,7 +202,7 @@ function Index() {
         <h2 className="text-xl font-extrabold">پایه‌های تحصیلی</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {grades.map((grade) => (
-            <GradeCard key={grade.id} grade={grade} />
+            <GradeCard key={grade.id} grade={grade} counts={counts} />
           ))}
         </div>
       </section>

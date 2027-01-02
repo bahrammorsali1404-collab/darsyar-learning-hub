@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { NotFoundBlock, RouteError } from "@/components/route-states";
-import { getGrade, papers, toFa } from "@/data/catalog";
+import { getGrade, toFa } from "@/data/catalog";
 import { exams } from "@/data/exams";
 import { qaItems } from "@/data/questions";
 import { SITE_NAME } from "@/data/site";
@@ -54,7 +54,6 @@ function GradePage() {
           <h2 className="text-lg font-extrabold">درس‌ها</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {grade.lessons.map((lesson) => {
-              const count = papers.filter((p) => p.gradeId === grade.id && p.lesson === lesson).length;
               return (
                 <li key={lesson}>
                   <Link
@@ -63,7 +62,7 @@ function GradePage() {
                     className={`${cardClass} flex items-center justify-between gap-3 p-4 transition-colors hover:border-(--tone)`}
                   >
                     <span className="font-bold">{lesson}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">{toFa(count)} فایل</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">دیدن فایل‌ها</span>
                   </Link>
                 </li>
               );

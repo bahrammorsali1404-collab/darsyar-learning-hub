@@ -6,18 +6,6 @@ export type Grade = {
   lessons: string[];
 };
 
-export type PaperKind = "paper" | "file";
-
-export type Paper = {
-  id: string;
-  title: string;
-  gradeId: number;
-  lesson: string;
-  kind: PaperKind;
-  pages: number;
-  hasAnswers: boolean;
-};
-
 const TONES = [
   "var(--c-green)",
   "var(--c-red)",
@@ -59,26 +47,8 @@ export function getGrade(id: number): Grade | undefined {
   return grades.find((g) => g.id === id);
 }
 
-const TEMPLATES: { kind: PaperKind; hasAnswers: boolean; title: (l: string, g: string) => string }[] = [
-  { kind: "paper", hasAnswers: false, title: (l, g) => `نمونه سوال ${l} ${g} | نوبت اول` },
-  { kind: "paper", hasAnswers: true, title: (l, g) => `آزمون نوبت دوم ${l} ${g} با پاسخنامه` },
-  { kind: "file", hasAnswers: false, title: (l, g) => `جزوه و درسنامه ${l} ${g}` },
-];
-
-export const papers: Paper[] = grades.flatMap((grade) =>
-  grade.lessons.flatMap((lesson, li) =>
-    TEMPLATES.map((t, ti) => ({
-      id: `${grade.id}-${li}-${ti}`,
-      title: t.title(lesson, grade.name),
-      gradeId: grade.id,
-      lesson,
-      kind: t.kind,
-      pages: 2 + ((grade.id * 7 + li * 3 + ti * 5) % 9),
-      hasAnswers: t.hasAnswers,
-    })),
-  ),
-);
-
 export function toFa(n: number): string {
   return n.toLocaleString("fa-IR");
 }
+
+export const KIND_LABEL: Record<string, string> = { paper: "نمونه سوال", file: "فایل آموزشی" };

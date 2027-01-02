@@ -15,6 +15,13 @@
       "when": 1798822976942,
       "tag": "0001_purchases_receipts_admin_email",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798850251584,
+      "tag": "0002_harden_purchases_and_admin_grant",
+      "breakpoints": true
     }
   ]
 }

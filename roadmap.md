@@ -10,3 +10,10 @@
 - [ ] Admin panel: approve files, manage users, set seller share (in progress)
 - [ ] Buying with a manual bank receipt, approved by the admin; seller share from the admin's percent (in progress)
 - [ ] Later: recording payouts to sellers; user-submitted exams, questions, schools and teachers (still sample content)
+
+## Master spec (2 Jan 2027), in its priority order
+- [ ] P0: Gerdoo build contract: scripts, node-server build, /healthz, docs/DEPLOY-GERDOO.md, .env.example
+- [ ] P0: finish and test the cycle sign-up -> upload -> review -> receipt -> download -> seller share
+- [ ] P0 later: teacher approval and reviewer role, draft/needs-changes workflow with versions, payout requests, reversal records, file detail page, tickets/notifications
+- [ ] P1: collapsible mobile menu, Persian search normalisation, combined filters/sorting, real Q&A, timed exams with saved results
+- [ ] P2: question bank, exam builder, courses, school/class features, subscription, blog

@@ -10,8 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PapersRouteImport } from './routes/papers'
 import { Route as QuestionsRouteImport } from './routes/questions'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ExamsIndexRouteImport } from './routes/exams.index'
 import { Route as ExamsExamIdRouteImport } from './routes/exams.$examId'
 import { Route as GradesGradeIdRouteImport } from './routes/grades.$gradeId'
@@ -25,6 +31,20 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthzRoute = HealthzRouteImport.update({
+  id: '/healthz',
+  path: '/healthz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PapersRoute = PapersRouteImport.update({
   id: '/papers',
   path: '/papers',
@@ -34,6 +54,21 @@ const QuestionsRoute = QuestionsRouteImport.update({
   id: '/questions',
   path: '/questions',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ExamsIndexRoute = ExamsIndexRouteImport.update({
   id: '/exams/',
@@ -73,8 +108,13 @@ const TeachersTeacherIdRoute = TeachersTeacherIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/healthz': typeof HealthzRoute
   '/papers': typeof PapersRoute
   '/questions': typeof QuestionsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/exams/$examId': typeof ExamsExamIdRoute
   '/grades/$gradeId': typeof GradesGradeIdRoute
   '/schools/$schoolId': typeof SchoolsSchoolIdRoute
@@ -85,8 +125,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/healthz': typeof HealthzRoute
   '/papers': typeof PapersRoute
   '/questions': typeof QuestionsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/exams/$examId': typeof ExamsExamIdRoute
   '/grades/$gradeId': typeof GradesGradeIdRoute
   '/schools/$schoolId': typeof SchoolsSchoolIdRoute
@@ -98,8 +143,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/healthz': typeof HealthzRoute
   '/papers': typeof PapersRoute
   '/questions': typeof QuestionsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/exams/$examId': typeof ExamsExamIdRoute
   '/grades/$gradeId': typeof GradesGradeIdRoute
   '/schools/$schoolId': typeof SchoolsSchoolIdRoute
@@ -112,8 +163,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/healthz'
     | '/papers'
     | '/questions'
+    | '/reset-password'
+    | '/admin'
+    | '/dashboard'
     | '/exams/$examId'
     | '/grades/$gradeId'
     | '/schools/$schoolId'
@@ -124,8 +180,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/healthz'
     | '/papers'
     | '/questions'
+    | '/reset-password'
+    | '/admin'
+    | '/dashboard'
     | '/exams/$examId'
     | '/grades/$gradeId'
     | '/schools/$schoolId'
@@ -136,8 +197,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/healthz'
     | '/papers'
     | '/questions'
+    | '/reset-password'
+    | '/_authenticated/admin'
+    | '/_authenticated/dashboard'
     | '/exams/$examId'
     | '/grades/$gradeId'
     | '/schools/$schoolId'
@@ -149,8 +216,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  HealthzRoute: typeof HealthzRoute
   PapersRoute: typeof PapersRoute
   QuestionsRoute: typeof QuestionsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ExamsExamIdRoute: typeof ExamsExamIdRoute
   GradesGradeIdRoute: typeof GradesGradeIdRoute
   SchoolsSchoolIdRoute: typeof SchoolsSchoolIdRoute
@@ -169,6 +240,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/healthz': {
+      id: '/healthz'
+      path: '/healthz'
+      fullPath: '/healthz'
+      preLoaderRoute: typeof HealthzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/papers': {
       id: '/papers'
       path: '/papers'
@@ -182,6 +274,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/questions'
       preLoaderRoute: typeof QuestionsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/exams/': {
       id: '/exams/'
@@ -235,10 +348,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  HealthzRoute: HealthzRoute,
   PapersRoute: PapersRoute,
   QuestionsRoute: QuestionsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ExamsExamIdRoute: ExamsExamIdRoute,
   GradesGradeIdRoute: GradesGradeIdRoute,
   SchoolsSchoolIdRoute: SchoolsSchoolIdRoute,

@@ -26,6 +26,7 @@ export type Database = {
           lesson: string
           owner_id: string
           price_toman: number
+          review_note: string
           status: string
           storage_path: string
           title: string
@@ -42,6 +43,7 @@ export type Database = {
           lesson: string
           owner_id: string
           price_toman?: number
+          review_note?: string
           status?: string
           storage_path: string
           title: string
@@ -57,6 +59,7 @@ export type Database = {
           lesson?: string
           owner_id?: string
           price_toman?: number
+          review_note?: string
           status?: string
           storage_path?: string
           title?: string
@@ -97,7 +100,10 @@ export type Database = {
           created_at: string
           file_id: string
           id: string
+          paid_amount_toman: number
+          paid_on: string
           receipt_path: string
+          review_note: string
           seller_amount_toman: number
           seller_share_percent: number
           status: string
@@ -110,7 +116,10 @@ export type Database = {
           created_at?: string
           file_id: string
           id?: string
+          paid_amount_toman?: number
+          paid_on?: string
           receipt_path: string
+          review_note?: string
           seller_amount_toman?: number
           seller_share_percent?: number
           status?: string
@@ -122,7 +131,10 @@ export type Database = {
           created_at?: string
           file_id?: string
           id?: string
+          paid_amount_toman?: number
+          paid_on?: string
           receipt_path?: string
+          review_note?: string
           seller_amount_toman?: number
           seller_share_percent?: number
           status?: string
